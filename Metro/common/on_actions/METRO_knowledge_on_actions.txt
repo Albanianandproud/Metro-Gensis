@@ -1,0 +1,48 @@
+on_actions = {
+	on_startup = {
+		effect = {
+			every_country = {
+				limit = {
+					NOT = {
+						has_country_flag = is_feral_nation 
+						has_country_flag = is_savage_nation 
+					}
+				}
+				initiate_knowledge = yes
+				calculate_knowledge_capacity = yes
+			}
+		}
+		effect = {
+			361 = { add_dynamic_modifier = { modifier = METRO_special_knowledge_state_modifier } }
+			301 = { add_dynamic_modifier = { modifier = METRO_special_knowledge_state_modifier } }
+			461 = { add_dynamic_modifier = { modifier = METRO_special_knowledge_state_modifier } }
+			106 = { add_dynamic_modifier = { modifier = METRO_special_knowledge_state_modifier } }
+		}
+	}
+	on_monthly = {
+		effect = {
+
+			if = {
+				limit = {
+					NOT = {
+						has_country_flag = is_savage_nation
+						has_country_flag = is_feral_nation
+					}
+				}
+				calculate_knowledge_repository = yes 
+			}
+		}
+	}
+	on_annex = {
+		effect = {
+			if = {
+				limit = { NOT = { has_country_flag = is_savage_nation has_country_flag = is_feral_nation } }
+				set_temp_variable = { annexation_knowledge = FROM.knowledge }
+				divide_temp_variable = { annexation_knowledge = 2 }
+				clamp_temp_variable = { var = annexation_knowledge min = 0 max = ROOT.knowledge_capacity }
+				round_temp_variable = annexation_knowledge
+				set_temp_variable = { knowledge_to_gain = annexation_knowledge }
+			}
+		}
+	}
+}

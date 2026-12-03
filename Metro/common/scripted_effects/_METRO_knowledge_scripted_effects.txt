@@ -1,0 +1,119 @@
+#   knowledge = gain_from_lirbaries + gain_from_expeditions + gain_from_pop
+#	knowledge_capacity = library_buildings + laws/ethics + pop
+#	knowledge_up_tier = pop x stations x knowledge_tier_multiplier
+
+initiate_knowledge = {
+
+	set_variable = { base_knowledge_gain_from_library = 10 }
+	set_variable = { base_knowledge_gain_from_research_slot = 1 }
+	set_variable = { base_knowledge_gain_from_pop = 0.05 }					# 100 = 0.05
+
+
+	set_variable = { base_knowledge_cap_from_library = 100 }
+	set_variable = { base_knowledge_cap_multiplier_from_pop = 0.25 }					# 100 pop = 25
+	set_variable = { base_knowledge_cap_from_special_states = 100 }
+
+
+	set_variable = { base_knowledge_cost_from_pop = 100 }					# 1 = 1
+	set_variable = { base_knowledge_cost_from_states = 5 }
+
+	set_variable = { knowledge = 0 }
+	set_variable = { knowledge_capacity = 0 }
+}
+
+calculate_knowledge_repository = {
+	## Both Knowledge Capacity and current knowledge amount for country is executed here
+	set_variable = { total_knowledge_temp = 0 }
+	set_variable = { total_knowledge_cap_temp = 0 }
+
+	calculate_knowledge = yes
+	calculate_knowledge_capacity = yes
+	calculate_knowledge_absolute_cap = yes
+}
+
+calculate_knowledge = {
+	
+	# Gain from Libraries
+	set_variable = { knowledge_temp_from_buildings = num_of_station_library }
+	multiply_variable = { knowledge_temp_from_buildings = base_knowledge_gain_from_library }
+
+	# Gain from Research Slots
+	set_variable = { knowledge_temp_from_research_slot = amount_research_slots }
+	#multiply_variable = { knowledge_temp_from_research_slot = base_knowledge_gain_from_research_slot }
+
+	# Gain from Population
+	set_variable = { knowledge_temp_from_population = max_manpower }
+	multiply_variable = { knowledge_temp_from_population = base_knowledge_gain_from_pop }
+
+	# Added to total amount
+	add_to_variable = { total_knowledge_temp = knowledge_temp_from_buildings }
+	add_to_variable = { total_knowledge_temp = knowledge_temp_from_research_slot }
+	add_to_variable = { total_knowledge_temp = knowledge_temp_from_population }
+
+	#set_variable = { knowledge = 0 }
+	add_to_variable = { knowledge = total_knowledge_temp }
+}
+
+calculate_knowledge_capacity = {
+	
+	# Cap gain from Libraries
+	set_variable = { knowledge_temp_cap_from_buildings = num_of_station_library }
+	#multiply_variable = { knowledge_temp_cap_from_buildings = base_knowledge_cap_from_library }
+
+	# Cap gain from Population
+	set_variable = { knowledge_temp_cap_from_population = max_manpower }
+	multiply_variable = { knowledge_temp_cap_from_population = base_knowledge_cap_multiplier_from_pop }
+
+	# Cap gain from special states
+	# Remember to also add relevant dynamic_modifiers to states. They can be found in METRO_knowledge_dynamic_modifiers
+	# ^^^ REMEMBER ^^^ they also must be added upon game start via on_actions. They can be found in METRO_knowledge_on_actions
+
+	if = {
+		limit = {
+			## Biblioteka Im. Lenina
+			361 = { is_owned_and_controlled_by = ROOT }
+		}
+		add_to_temp_variable = { knowledge_temp_cap_from_special_states = base_knowledge_cap_from_special_states }
+	}
+	if = {
+		limit = {
+			## Universitet
+			301 = { is_owned_and_controlled_by = ROOT }
+		}
+		add_to_temp_variable = { knowledge_temp_cap_from_special_states = base_knowledge_cap_from_special_states }
+	}
+	if = {
+		limit = {
+			## Kurchatov Institute
+			461 = { is_owned_and_controlled_by = ROOT }
+		}
+		add_to_temp_variable = { knowledge_temp_cap_from_special_states = base_knowledge_cap_from_special_states }
+	}
+	if = {
+		limit = {
+			## D-6
+			106 = { is_owned_and_controlled_by = ROOT }
+		}
+		add_to_temp_variable = { knowledge_temp_cap_from_special_states = base_knowledge_cap_from_special_states }
+	}
+
+	# Added to total capacity
+	add_to_variable = { total_knowledge_cap_temp = knowledge_temp_cap_from_buildings }
+	add_to_variable = { total_knowledge_cap_temp = knowledge_temp_cap_from_population }
+	add_to_variable = { total_knowledge_cap_temp = knowledge_temp_cap_from_special_states }
+
+
+	# Adding total and rounding to full integer
+	add_to_variable = { knowledge_capacity = total_knowledge_cap_temp }
+	round_variable = knowledge_capacity
+}
+
+calculate_knowledge_absolute_cap = {
+	clamp_variable = {
+    	var = knowledge
+    	max = knowledge_capacity
+	}
+}
+
+
+## TODO : Create System where Bandits can actually steal knowledge from neighboring stations...

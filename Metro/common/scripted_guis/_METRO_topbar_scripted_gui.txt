@@ -56,30 +56,23 @@ scripted_gui = {
 		}
 	}
 }
-#scripted_gui = {
-#	topbar_scavenging_info_window = {
-#		context_type = player_context
-#
-#		window_name = "topbar_scavenging_info_window"
-#		parent_window_token = top_bar
-#	}
-#}
+scripted_gui = {
+	topbar_knowledge_info_window = {
+		context_type = player_context
 
-#scripted_gui = {
-#	topbar_D6_excavation_alert = {
-#		context_type = player_context
-#		window_name = "icon_popup_bar"
-#		parent_window_token = top_bar
-#		visible = {
-#			is_ai = no
-#			d6_can_start_excavation = yes
-#		}
-#		effects = {
-#			icon_popup_entry_click = {
-#				ROOT = {
-#					goto_state = 106
-#				}
-#			}
-#		}
-#	}
-#}
+		window_name = "topbar_knowledge_info_window"
+		parent_window_token = top_bar
+
+		visible = {
+			NOT = {
+				has_country_flag = is_savage_nation
+				has_country_flag = is_feral_nation
+			}
+			always = yes
+		}
+
+		triggers = {
+		}
+	}
+}
+

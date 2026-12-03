@@ -1,3 +1,59 @@
+METRO_dont_produce_when_bankrupt = {
+	enable = {
+		NOT = { has_global_flag = bullet_disabled }
+		NOT = { surrender_progress > 0.25 }
+
+		calculate_bullet_balance = yes
+		check_variable = { total_balance_temp < 0 }
+
+		OR = {
+			has_balance_in_negative = yes
+			has_idea = bankruptcy 
+		}
+	}
+	abort_when_not_enabled = yes
+
+	ai_strategy = {
+		type = build_army
+		id = infantry
+		value = -30000
+	}
+	ai_strategy = {
+		type = build_army
+		id = armor
+		value = -30000
+	}
+	ai_strategy = {
+		type = build_army
+		id = motorized
+		value = -30000
+	}
+	ai_strategy = {
+		type = build_army
+		id = marines
+		value = -30000
+	}
+	ai_strategy = {
+		type = force_build_armies
+		value = -10000
+	}
+}
+METRO_delete_units_when_bankrupt = {
+	enable = {
+		has_war = no
+		has_country_flag = is_bankrupt
+	}
+	abort_when_not_enabled = yes
+
+	ai_strategy = {
+		type = ai_wanted_divisions_factor
+		value = -50
+	}
+	ai_strategy = {
+		type = force_build_armies
+		value = -1000
+	}
+}
 METRO_default_unit_production = {
 	allowed = {
 		NOT = {
@@ -106,7 +162,6 @@ METRO_build_mutant_infantry = {
 		value = 15
 	}
 }
-
 METRO_build_cultist_infantry = {
 	enable = {
 		has_tech = cultist_infantry_unlock_tech
@@ -125,7 +180,6 @@ METRO_build_cultist_infantry = {
 		value = 15
 	}
 }
-
 METRO_build_regular_infantry = {
 	enable = {
 		has_tech = entrench_kits_2031
@@ -144,7 +198,6 @@ METRO_build_regular_infantry = {
 		value = 15
 	}
 }
-
 METRO_build_spec_ops = {
 	enable = {
 		has_tech = spec_ops_equipment_1_tech
@@ -163,7 +216,6 @@ METRO_build_spec_ops = {
 		value = 10
 	}
 }
-
 METRO_reserve_manpower_35 = {
 	enable = {
 		AND = {
@@ -190,7 +242,6 @@ METRO_reserve_manpower_35 = {
 		value = -200
 	}
 }
-
 METRO_reserve_manpower_75 = {
 	enable = {
 		AND = {
@@ -217,7 +268,6 @@ METRO_reserve_manpower_75 = {
 		value = -200
 	}
 }
-
 METRO_garrison_priority = {
 	enable = { always = yes }
 	abort = { always = no }

@@ -1,12 +1,16 @@
-METRO_dont_build_useless_stuff = {
-	enable = { always = yes }
-	abort = { always = no }
+METRO_dont_build_useless_stuff_as_minor = {
+	enable = { 
+		OR = {
+			num_of_civilian_factories > 10
+			is_major = no
+		}
+	}
+	abort_when_not_enabled = yes
 	ai_strategy = {
 		type = building_target
 		id = fuel_silo 
 		value = -10000
 	}
-
 	ai_strategy = {
 		type = building_target
 		id = synthetic_refinery
@@ -73,7 +77,6 @@ METRO_save_pp_for_manpower_laws = {
 		value = -9999
 	}
 }
-
 METRO_prioritize_ministers_early = {
 	enable = {
 		date < 2030.1.1
@@ -148,7 +151,6 @@ METRO_default_market_stockpile_management = {
 		value = 30 
 	}
 }
-
 METRO_default_market_stockpile_management_if_at_war = {
 	enable = {
 		has_war = yes
@@ -190,7 +192,6 @@ METRO_default_market_stockpile_management_if_at_war = {
 		value = 50
 	}
 }
-
 METRO_never_buy_revolvers = {
 	enable = {
 		always = yes
