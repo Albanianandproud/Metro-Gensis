@@ -11,7 +11,7 @@ initiate_knowledge = {
 
 	set_variable = { base_knowledge_cap_from_library = 100 }
 	set_variable = { base_knowledge_cap_multiplier_from_pop = 0.25 }					# 100 pop = 25
-	set_variable = { base_knowledge_cap_from_special_states = 100 }
+	set_variable = { base_knowledge_cap_from_special_states = 250 }
 
 
 	set_variable = { base_knowledge_cost_from_pop = 100 }					# 1 = 1
@@ -32,10 +32,12 @@ calculate_knowledge_repository = {
 }
 
 calculate_knowledge = {
+	set_variable = { knowledge_temp_from_buildings = 0 }
+	set_variable = { knowledge_temp_from_research_slot = 0}
+	set_variable = { knowledge_temp_from_population = 0 }
 	
 	# Gain from Libraries
-	set_variable = { knowledge_temp_from_buildings = num_of_station_library }
-	multiply_variable = { knowledge_temp_from_buildings = base_knowledge_gain_from_library }
+	set_variable = { knowledge_temp_from_buildings = modifier@state_knowledge_gain }
 
 	# Gain from Research Slots
 	set_variable = { knowledge_temp_from_research_slot = amount_research_slots }
@@ -55,11 +57,16 @@ calculate_knowledge = {
 }
 
 calculate_knowledge_capacity = {
+
+	set_variable = { knowledge_capacity = 0 }
+
+	set_variable = { knowledge_temp_cap_from_buildings = 0 }
+	set_variable = { knowledge_temp_cap_from_population = 0 }
+	set_variable = { knowledge_temp_cap_from_special_states = 0 }
 	
 	# Cap gain from Libraries
-	set_variable = { knowledge_temp_cap_from_buildings = num_of_station_library }
-	#multiply_variable = { knowledge_temp_cap_from_buildings = base_knowledge_cap_from_library }
-
+	set_variable = { knowledge_temp_cap_from_buildings = modifier@state_knowledge_cap }
+	
 	# Cap gain from Population
 	set_variable = { knowledge_temp_cap_from_population = max_manpower }
 	multiply_variable = { knowledge_temp_cap_from_population = base_knowledge_cap_multiplier_from_pop }
@@ -73,28 +80,28 @@ calculate_knowledge_capacity = {
 			## Biblioteka Im. Lenina
 			361 = { is_owned_and_controlled_by = ROOT }
 		}
-		add_to_temp_variable = { knowledge_temp_cap_from_special_states = base_knowledge_cap_from_special_states }
+		add_to_variable = { knowledge_temp_cap_from_special_states = base_knowledge_cap_from_special_states }
 	}
 	if = {
 		limit = {
 			## Universitet
 			301 = { is_owned_and_controlled_by = ROOT }
 		}
-		add_to_temp_variable = { knowledge_temp_cap_from_special_states = base_knowledge_cap_from_special_states }
+		add_to_variable = { knowledge_temp_cap_from_special_states = base_knowledge_cap_from_special_states }
 	}
 	if = {
 		limit = {
 			## Kurchatov Institute
 			461 = { is_owned_and_controlled_by = ROOT }
 		}
-		add_to_temp_variable = { knowledge_temp_cap_from_special_states = base_knowledge_cap_from_special_states }
+		add_to_variable = { knowledge_temp_cap_from_special_states = base_knowledge_cap_from_special_states }
 	}
 	if = {
 		limit = {
 			## D-6
 			106 = { is_owned_and_controlled_by = ROOT }
 		}
-		add_to_temp_variable = { knowledge_temp_cap_from_special_states = base_knowledge_cap_from_special_states }
+		add_to_variable = { knowledge_temp_cap_from_special_states = base_knowledge_cap_from_special_states }
 	}
 
 	# Added to total capacity
