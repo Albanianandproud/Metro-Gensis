@@ -2964,4 +2964,237 @@ focus_tree = {
 			factor = 5
 		}
 	}
+	# Kaluzhsko-Rizskaya Bandits
+	focus = {
+		id = bandit_KR_bandit_focus_1
+		icon = GFX_generic_scribbles
+		x = 40
+		y = 0
+		cost = 3
+		allow_branch = { 
+			OR = {
+				original_tag = NCH
+				original_tag = SHR
+				original_tag = LEN
+				original_tag = SHA
+			}
+		}
+		available = {
+			has_completed_focus = bandit_internal_internal_hazing
+		}
+		completion_reward = {
+			add_war_support = 0.05
+			if = { limit = { has_government = community } add_popularity = { ideology = community popularity = 0.05 } }
+			if = { limit = { has_government = council } add_popularity = { ideology = council popularity = 0.05 } }
+			if = { limit = { has_government = oligarch } add_popularity = { ideology = oligarch popularity = 0.05 } }
+			if = { limit = { has_government = dictatorial } add_popularity = { ideology = dictatorial popularity = 0.05 } }
+		}
+		ai_will_do = {
+			factor = 10
+		}
+	}
+	focus = {
+		id = bandit_KR_bandit_focus_2
+		icon = GFX_generic_bandit_friends_1
+		prerequisite = { focus = bandit_KR_bandit_focus_1 }
+		available = {
+			date > 2030.1.1
+		}
+		cancel_if_invalid = yes
+		x = 0
+		y = 1
+		cost = 6.5
+		relative_position_id = bandit_KR_bandit_focus_1
+		completion_reward = {
+			add_war_support = 0.1
+
+			add_equipment_to_stockpile = {
+				type = shotgun_infantry_equipment_1
+				amount = 10
+				producer = RUS
+			}
+		}
+		ai_will_do = {
+			factor = 5
+		}
+	}
+	focus = {
+		id = bandit_KR_bandit_focus_3
+		icon = GFX_generic_bandit_friends_1
+		prerequisite = { focus = bandit_KR_bandit_focus_2 }
+		available = {
+			date > 2030.1.1
+		}
+		cancel_if_invalid = yes
+		x = 0
+		y = 1
+		cost = 6.5
+		relative_position_id = bandit_KR_bandit_focus_2
+		will_lead_to_war_with = SHA
+		will_lead_to_war_with = LEN
+		will_lead_to_war_with = SHR
+		will_lead_to_war_with = NCH
+		completion_reward = {
+			if = {
+				limit = {
+					NOT = { original_tag = SHA }
+				}
+				create_wargoal = {
+ 					type = take_state_focus
+ 					target = SHA
+ 					expire = 0
+ 					generator = { 28 }
+ 				}
+				SHA = {
+					every_owned_state = {
+						limit = {
+							is_core_of = SHA
+							is_owned_by = SHA
+						}
+						add_core_of = ROOT
+					}
+				}
+			}
+			custom_effect_tooltip = generic_skip_one_line_tt
+			if = {
+				limit = {
+					NOT = { original_tag = LEN }
+				}
+				create_wargoal = {
+ 					type = take_state_focus
+ 					target = LEN
+ 					expire = 0
+ 					generator = { 28 }
+ 				}
+				LEN = {
+					every_owned_state = {
+						limit = {
+							is_core_of = LEN
+							is_owned_by = LEN
+						}
+						add_core_of = ROOT
+					}
+				}
+			}
+			custom_effect_tooltip = generic_skip_one_line_tt
+			if = {
+				limit = {
+					NOT = { original_tag = SHR }
+				}
+				create_wargoal = {
+ 					type = take_state_focus
+ 					target = SHR
+ 					expire = 0
+ 					generator = { 28 }
+ 				}
+				SHR = {
+					every_owned_state = {
+						limit = {
+							is_core_of = SHR
+							is_owned_by = SHR
+						}
+						add_core_of = ROOT
+					}
+				}
+			}
+			custom_effect_tooltip = generic_skip_one_line_tt
+			if = {
+				limit = {
+					NOT = { original_tag = NCH }
+				}
+				create_wargoal = {
+ 					type = take_state_focus
+ 					target = NCH
+ 					expire = 0
+ 					generator = { 28 }
+ 				}
+				NCH = {
+					every_owned_state = {
+						limit = {
+							is_core_of = NCH
+							is_owned_by = NCH
+						}
+						add_core_of = ROOT
+					}
+				}
+			}
+		}
+		ai_will_do = {
+			factor = 0.5
+			modifier = {
+				factor = 1.5
+				date > 2033.10.1
+			}
+			modifier = {
+				factor = 3
+				date > 2034.10.1
+			}
+			modifier = {
+				factor = 6
+				date > 2035.10.1
+			}
+		}
+	}
+	focus = {
+		id = bandit_KR_bandit_focus_4
+		icon = GFX_generic_bandit_friends_1
+		prerequisite = { focus = bandit_KR_bandit_focus_3 }
+		available = {
+			NCH = {
+				capital_scope = {
+					OR = {
+						is_owned_by = ROOT
+						OWNER = {
+							is_puppet_of = ROOT
+							is_in_faction_with = ROOT
+						}	
+					}
+				}
+			}
+			SHR = {
+				capital_scope = {
+					OR = {
+						is_owned_by = ROOT
+						OWNER = {
+							is_puppet_of = ROOT
+							is_in_faction_with = ROOT
+						}	
+					}
+				}
+			}
+			LEN = {
+				capital_scope = {
+					OR = {
+						is_owned_by = ROOT
+						OWNER = {
+							is_puppet_of = ROOT
+							is_in_faction_with = ROOT
+						}	
+					}
+				}
+			}
+			SHA = {
+				capital_scope = {
+					OR = {
+						is_owned_by = ROOT
+						OWNER = {
+							is_puppet_of = ROOT
+							is_in_faction_with = ROOT
+						}	
+					}
+				}
+			}
+		}
+		cancel_if_invalid = yes
+		x = 0
+		y = 1
+		cost = 6.5
+		relative_position_id = bandit_KR_bandit_focus_3
+		completion_reward = {
+			ROOT = { add_country_leader_trait = bandit_bandit_lord }
+		}
+		ai_will_do = {
+			factor = 1.5
+		}
+	}
 }

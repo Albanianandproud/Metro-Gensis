@@ -395,3 +395,79 @@ country_event = { ## civil_war_event
 		ai_chance = { base = 150 }
 	}
 }
+
+country_event = {
+    id = nf_ULI.15
+    title = nf_ULI.15.t
+    desc = nf_ULI.15.d
+    picture = "GFX_event (23)"
+
+	is_triggered_only = yes
+	fire_only_once = yes
+
+	option = {
+		name = nf_ULI.15.a
+		ULI = {
+			transfer_state = 289
+			add_to_faction = ROOT
+		}
+		ai_chance = {
+			base = 5
+			modifier = {
+				factor = 2
+				has_opinion = {
+					target = ULI
+					value > 24
+				}
+			}
+		}
+	}
+
+	option = {
+		name = nf_ULI.15.b
+		ULI = { country_event = nf_ULI.16 }
+		ai_chance = {
+			base = 5
+			modifier = {
+				factor = 2
+				has_opinion = {
+					target = ULI
+					value < 24
+				}
+			}
+		}
+	}
+}
+
+country_event = {
+    id = nf_ULI.16
+    title = nf_ULI.16.t
+    desc = nf_ULI.16.d
+    picture = "GFX_event (38)"
+
+	is_triggered_only = yes
+	fire_only_once = yes
+
+	option = {
+		name = nf_ULI.16.a
+		ai_chance = {
+			base = 5
+		}
+	}
+
+	option = {
+		name = nf_ULI.16.b
+		add_political_power = -100
+		294 = { add_claim_by = ROOT }
+		ai_chance = {
+			base = 5
+			modifier = {
+				factor = 20
+				has_opinion = {
+					target = TSH
+					value > 30
+				}
+			}
+		}
+	}
+}
