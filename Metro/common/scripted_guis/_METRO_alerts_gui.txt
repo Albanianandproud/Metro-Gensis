@@ -1,0 +1,49 @@
+scripted_gui = {
+  alert_knowledge_cap_reached = {
+    window_name = "alert_knowledge_window"
+    context_type = player_context
+
+    visible = {
+        if = {
+            limit = {
+                is_ai = no
+                NOT = {
+                    has_country_flag = disabled_knowledge_cap_alert_flag
+                }
+                NOT = {
+                    has_country_flag = disabled_knowledge_cap_alert_flag_permanent
+                }
+            }
+            if = {
+                limit = {
+                    check_variable = { knowledge = knowledge_capacity }
+                }
+            }
+            else = {
+                always = no
+            }
+        }
+    }
+
+    effects = {
+        knowledge_gui_alert_button_right_click = {
+            set_country_flag = disabled_knowledge_cap_alert_flag
+        }
+        knowledge_gui_alert_button_shift_right_click = {
+            set_country_flag = disabled_knowledge_cap_alert_flag_permanent
+        }
+    }
+
+    triggers = {
+        knowledge_gui_alert_button_visible = {
+            check_variable = { knowledge = knowledge_capacity }
+        }
+    }
+
+    ai_enabled = {
+	always = no
+    }
+
+    ai_test_interval = 1000
+  }
+}
