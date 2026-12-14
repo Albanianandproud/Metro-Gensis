@@ -27,15 +27,19 @@ education_practise = {
         }
 	}
 
+	
 	improve_education_normal = {
-
-		allowed = {}
 
 		available = {
 			custom_trigger_tooltip = {
-   				tooltip = is_not_bandit_nation
-   				NOT = { has_country_flag = is_bandit_nation }
-   			}
+				tooltip = knowledge_requirement_met
+				check_variable = {
+					var = knowledge 
+					value = knowledge_threshold 
+					compare = greater_than_or_equals
+				}
+			}
+
    			custom_trigger_tooltip = {
    				tooltip = not_currently_under_education_reforms
    				NOT = {
@@ -81,8 +85,16 @@ education_practise = {
 	improve_education_normal_advanced = {
 
 		allowed = {}
-## Hi, Jiven here, this mess is an attempt to make the later research laws achievable for the people who can get them, but also not let people get cutting edge who shouldn't be able to
+		## Hi, Jiven here, this mess is an attempt to make the later research laws achievable for the people who can get them, but also not let people get cutting edge who shouldn't be able to
 		available = {
+			custom_trigger_tooltip = {
+				tooltip = knowledge_requirement_met
+				check_variable = {
+					var = knowledge 
+					value = knowledge_threshold 
+					compare = greater_than_or_equals
+				}
+			}
 			custom_trigger_tooltip = {
    				tooltip = is_not_bandit_nation
    				NOT = { has_country_flag = is_bandit_nation }
@@ -979,9 +991,14 @@ education_practise = {
 
 		available = {
 			custom_trigger_tooltip = {
-   				tooltip = is_bandit_nation
-   				has_country_flag = is_bandit_nation
-   			}
+				tooltip = knowledge_requirement_met
+				check_variable = {
+					var = knowledge 
+					value = knowledge_threshold 
+					compare = greater_than_or_equals
+				}
+			}
+
    			custom_trigger_tooltip = {
    				tooltip = not_currently_under_education_reforms
    				NOT = {

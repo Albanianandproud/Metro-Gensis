@@ -311,6 +311,108 @@ formable_nations_category = {
 			base = 200
 		}
 	}
+	formable_ryazan_community = {
+		allowed = { 
+			OR = {
+				original_tag = RYZ
+				original_tag = TSI
+				original_tag = KMK
+			}
+		}
+		available = {
+			346 = {
+				owner = {
+					OR = {
+						original_tag = ROOT
+						is_subject_of = ROOT
+						is_in_faction_with = ROOT
+					}
+				}
+			}
+			381 = {
+				owner = {
+					OR = {
+						original_tag = ROOT
+						is_subject_of = ROOT
+						is_in_faction_with = ROOT
+					}
+				}
+			}
+			276 = {
+				owner = {
+					OR = {
+						original_tag = ROOT
+						is_subject_of = ROOT
+						is_in_faction_with = ROOT
+					}
+				}
+			}
+		}
+		complete_effect = {
+			if = {
+				limit = {
+					original_tag = RYZ
+				}
+				set_cosmetic_tag = ryazan_community_formable_RYZ
+				custom_effect_tooltip = generic_skip_one_line_tt
+				annex_country = {
+				    target = TSI
+				    transfer_troops = yes
+				}
+				annex_country = {
+				    target = KMK
+				    transfer_troops = yes
+				}
+			}
+			if = {
+				limit = {
+					original_tag = TSI
+				}
+				set_cosmetic_tag = ryazan_community_formable_TSI
+				custom_effect_tooltip = generic_skip_one_line_tt
+				annex_country = {
+				    target = RYZ
+				    transfer_troops = yes
+				}
+				annex_country = {
+				    target = KMK
+				    transfer_troops = yes
+				}
+			}
+			if = {
+				limit = {
+					original_tag = KMK
+				}
+				set_cosmetic_tag = ryazan_community_formable_KMK
+				custom_effect_tooltip = generic_skip_one_line_tt
+				annex_country = {
+				    target = TSI
+				    transfer_troops = yes
+				}
+				annex_country = {
+				    target = RYZ
+				    transfer_troops = yes
+				}
+			}
+			custom_effect_tooltip = generic_skip_one_line_tt
+			every_state = {
+				limit = {
+					OR = {
+						is_core_of = KMK
+						is_core_of = TSI
+						is_core_of = RYZ
+					}
+					#is_owned_by = ROOT
+				}
+				add_core_of = ROOT
+			}
+		}
+		fire_only_once = yes
+
+		ai_will_do = {
+			base = 200
+		}
+	}
 	voikov_commonwealth = {
 		allowed = { original_tag = HUL }
 		available = {
@@ -350,6 +452,34 @@ formable_nations_category = {
 				}
 			}
 			hidden_effect = { set_country_flag = voikov_commonwealth_achievement }
+		}
+		fire_only_once = yes
+
+		ai_will_do = {
+			base = 200
+		}
+	}
+	dry_station_empire = {
+		allowed = { original_tag = DRY }
+		available = {
+			has_government = dictatorial
+			338 = { is_owned_by = ROOT }
+			281 = { is_owned_by = ROOT }
+			373 = { is_owned_by = ROOT }
+		}
+		complete_effect = {
+			set_cosmetic_tag = DRY_empire_formable
+			custom_effect_tooltip = generic_skip_one_line_tt
+			338 = { add_core_of = ROOT }
+			73 = { add_core_of = ROOT }
+			281 = { add_core_of = ROOT }
+			183 = { add_core_of = ROOT }
+			373 = { add_core_of = ROOT }
+			custom_effect_tooltip = generic_skip_one_line_tt
+			245 = { add_claim_by = ROOT }
+			359 = { add_claim_by = ROOT }
+			312 = { add_claim_by = ROOT }
+			249 = { add_claim_by = ROOT }
 		}
 		fire_only_once = yes
 
