@@ -25,12 +25,14 @@ initiate_knowledge = {
 }
 
 calculate_knowledge_repository = {
-	## Both Knowledge Capacity and current knowledge amount for country is executed here
-	set_variable = { total_knowledge_temp = 0 }
-	set_variable = { total_knowledge_cap_temp = 0 }
-	set_variable = { knowledge_temp_threshold = 0 }
+	## Both knowledge capacity and current knowledge amount for country is executed here
+	set_variable = { knowledge_capacity = 0 }
+	set_variable = { knowledge_threshold = 0 }
 
 	calculate_knowledge = yes
+
+	add_to_variable = { knowledge = total_knowledge_temp }
+
 	calculate_knowledge_capacity = yes
 	calculate_knowledge_absolute_cap = yes
 
@@ -38,8 +40,11 @@ calculate_knowledge_repository = {
 }
 
 calculate_knowledge = {
+
+	set_variable = { total_knowledge_temp = 0 }
+
 	set_variable = { knowledge_temp_from_buildings = 0 }
-	set_variable = { knowledge_temp_from_research_slot = 0}
+	set_variable = { knowledge_temp_from_research_slot = 0 }
 	set_variable = { knowledge_temp_from_population = 0 }
 	
 	# Gain from Libraries
@@ -47,28 +52,26 @@ calculate_knowledge = {
 
 	# Gain from Research Slots
 	set_variable = { knowledge_temp_from_research_slot = amount_research_slots }
-	#multiply_variable = { knowledge_temp_from_research_slot = base_knowledge_gain_from_research_slot }
 
 	# Gain from Population
 	set_variable = { knowledge_temp_from_population = max_manpower }
 	multiply_variable = { knowledge_temp_from_population = base_knowledge_gain_from_pop }
 
 	## Gain from Other sources (i.e. National Spirits)
-	set_temp_variable = { knowledge_temp_from_other = modifier@knowledge_gain_from_ideas }
+	set_variable = { knowledge_temp_from_other = modifier@knowledge_gain_from_ideas }
 
 	# Added to total amount
 	add_to_variable = { total_knowledge_temp = knowledge_temp_from_buildings }
 	add_to_variable = { total_knowledge_temp = knowledge_temp_from_research_slot }
 	add_to_variable = { total_knowledge_temp = knowledge_temp_from_population }
-	add_to_temp_variable = { total_knowledge_temp = knowledge_temp_from_other }
+	add_to_variable = { total_knowledge_temp = knowledge_temp_from_other }
 
-	#set_variable = { knowledge = 0 }
-	add_to_variable = { knowledge = total_knowledge_temp }
+	round_variable = total_knowledge_temp
 }
 
 calculate_knowledge_capacity = {
 
-	set_variable = { knowledge_capacity = 0 }
+	set_variable = { total_knowledge_cap_temp = 0 }
 
 	set_variable = { knowledge_temp_cap_from_buildings = 0 }
 	set_variable = { knowledge_temp_cap_from_population = 0 }
@@ -133,6 +136,9 @@ calculate_knowledge_absolute_cap = {
 }
 
 calculate_knowledge_threshold_requirement = {
+
+	set_variable = { knowledge_threshold_temp = 0 }
+
 	set_variable = { knowledge_threshold_temp_from_population = 0 }
 	set_variable = { knowledge_threshold_temp_from_states = 0 }
 	set_variable = { knowledge_threshold_temp_law = 0 }
