@@ -2968,7 +2968,7 @@ focus_tree = {
 	focus = {
 		id = bandit_KR_bandit_focus_1
 		icon = GFX_generic_scribbles
-		x = 40
+		x = 41
 		y = 0
 		cost = 3
 		allow_branch = { 
@@ -3002,7 +3002,7 @@ focus_tree = {
 		}
 		cancel_if_invalid = yes
 		x = 0
-		y = 1
+		y = 2
 		cost = 6.5
 		relative_position_id = bandit_KR_bandit_focus_1
 		completion_reward = {
@@ -3020,7 +3020,7 @@ focus_tree = {
 	}
 	focus = {
 		id = bandit_KR_bandit_focus_3
-		icon = GFX_generic_bandit_friends_1
+		icon = GFX_TRT_might_makes_right
 		prerequisite = { focus = bandit_KR_bandit_focus_2 }
 		available = {
 			date > 2030.1.1
@@ -3136,8 +3136,69 @@ focus_tree = {
 		}
 	}
 	focus = {
+		id = bandit_KR_bandit_focus_3A
+		icon = GFX_TRT_generic_2
+		prerequisite = { focus = bandit_KR_bandit_focus_3 }
+		available = {
+			has_war = no 
+		}
+		mutually_exclusive = { focus = bandit_KR_bandit_focus_3B }
+		cancel_if_invalid = yes
+		x = -2
+		y = 1
+		cost = 6.5
+		relative_position_id = bandit_KR_bandit_focus_3
+		completion_reward = {
+			every_owned_state = {
+				limit = {
+					is_core_of = ROOT
+					region = 7
+					NOT = {
+						has_state_category = pastoral
+					}
+				}
+				add_resource = {
+					amount = 2
+					type = scrap
+				}
+			}
+		}
+		ai_will_do = {
+			factor = 1.5
+		}
+	}
+	focus = {
+		id = bandit_KR_bandit_focus_3B
+		icon = GFX_barscene
+		prerequisite = { focus = bandit_KR_bandit_focus_3 }
+		available = {
+			has_war = no 
+		}
+		mutually_exclusive = { focus = bandit_KR_bandit_focus_3A }
+		cancel_if_invalid = yes
+		x = -5
+		y = 1
+		cost = 6.5
+		relative_position_id = bandit_KR_bandit_focus_3
+		completion_reward = {
+			every_owned_state = {
+				limit = {
+					is_core_of = ROOT
+					region = 7
+					NOT = {
+						has_state_category = pastoral
+					}
+				}
+				add_extra_state_shared_building_slots = 2
+			}
+		}
+		ai_will_do = {
+			factor = 1.5
+		}
+	}
+	focus = {
 		id = bandit_KR_bandit_focus_4
-		icon = GFX_generic_bandit_friends_1
+		icon = GFX_HNZ_generic_skull_2
 		prerequisite = { focus = bandit_KR_bandit_focus_3 }
 		available = {
 			NCH = {
@@ -3187,11 +3248,530 @@ focus_tree = {
 		}
 		cancel_if_invalid = yes
 		x = 0
-		y = 1
+		y = 2
 		cost = 6.5
 		relative_position_id = bandit_KR_bandit_focus_3
 		completion_reward = {
 			ROOT = { add_country_leader_trait = bandit_bandit_lord }
+		}
+		ai_will_do = {
+			factor = 1.5
+		}
+	}
+	focus = {
+		id = bandit_KR_bandit_focus_5
+		icon = GFX_HNZ_the_managers_last_shift
+		prerequisite = { focus = bandit_KR_bandit_focus_4 }
+		cancel_if_invalid = yes
+		x = 2
+		y = 1
+		cost = 8.6
+		relative_position_id = bandit_KR_bandit_focus_4
+		available = {
+			has_war = no
+			is_neighbor_of = YAS
+		}
+        will_lead_to_war_with = YAS
+		completion_reward = {
+			create_wargoal = {
+ 				type = take_state_focus
+ 				target = YAS
+ 				expire = 0
+ 				generator = { 28 }
+ 			}
+		}
+		ai_will_do = {
+			factor = 1.5
+		}
+	}
+	focus = {
+		id = bandit_KR_bandit_focus_6
+		icon = GFX_VDN_seal_trade_routes
+		prerequisite = { focus = bandit_KR_bandit_focus_4 }
+		cancel_if_invalid = yes
+		x = -2
+		y = 1
+		cost = 6.5
+		relative_position_id = bandit_KR_bandit_focus_4
+		completion_reward = {
+			406 = { add_claim_by = ROOT }
+		}
+		ai_will_do = {
+			factor = 1.5
+		}
+	}
+
+
+	focus = {
+		id = bandit_DRY_bandit_focus_1
+		icon = GFX_DRY_skull
+		x = 43
+		y = 0
+		cost = 3
+		allow_branch = { 
+			OR = {
+				original_tag = DRY
+			}
+		}
+		available = {
+			has_completed_focus = bandit_internal_internal_hazing
+		}
+		completion_reward = {
+			country_event = { id = nf_DRY_bandit.1 }
+		}
+		ai_will_do = {
+			factor = 2
+		}
+	}
+	focus = {
+		id = bandit_DRY_bandit_focus_2
+		icon = GFX_DRY_RED
+		prerequisite = { focus = bandit_DRY_bandit_focus_1 }
+		cancel_if_invalid = yes
+		x = -3
+		y = 1
+		cost = 6.5
+		relative_position_id = bandit_DRY_bandit_focus_1
+		completion_reward = {
+			add_opinion_modifier = {
+				target = RED
+				modifier = RED_renegades
+			}
+			reverse_add_opinion_modifier = {
+				target = DRY
+				modifier = DRY_renegades
+			}
+		}
+		ai_will_do = {
+			factor = 2.5
+		}
+	}
+	focus = {
+		id = bandit_DRY_bandit_focus_2A
+		icon = GFX_DRY_kovshov
+		prerequisite = { focus = bandit_DRY_bandit_focus_2 }
+		available = {
+			RED = {
+				RED_kovshov = {
+					is_country_leader = yes
+				}
+			}
+		}
+		x = -3
+		y = 2
+		cost = 6.5
+		relative_position_id = bandit_DRY_bandit_focus_2
+		completion_reward = {
+			RED = { country_event = { id = nf_DRY_bandit.3 } }
+		}
+		ai_will_do = {
+			factor = 2.5
+			modifier = {
+				add = 2
+				RED = { is_ai = no }
+			}
+		}
+	}
+	focus = {
+		id = bandit_DRY_bandit_focus_3
+		icon = GFX_DRY_whip
+		prerequisite = { focus = bandit_DRY_bandit_focus_2 }
+		cancel_if_invalid = yes
+		x = 4
+		y = 1
+		cost = 6.5
+		relative_position_id = bandit_DRY_bandit_focus_2
+		completion_reward = {
+			add_popularity = { ideology = dictatorial popularity = 0.05 }
+			add_war_support = 0.05
+		}
+		ai_will_do = {
+			factor = 1.5
+		}
+	}
+	focus = {
+		id = bandit_DRY_bandit_focus_4
+		icon = GFX_DRY_grenade_rounds
+		prerequisite = { focus = bandit_DRY_bandit_focus_2 }
+		cancel_if_invalid = yes
+		x = 1
+		y = 1
+		cost = 6.5
+		relative_position_id = bandit_DRY_bandit_focus_2
+		completion_reward = {
+			add_tech_bonus = {
+			name = explosive_bonus
+				bonus = 1
+				uses = 1
+				category = explosive_support_tech
+			}
+			add_equipment_to_stockpile = {
+		    	type = explosive_equipment_1
+		    	amount = 10
+				producer = RUS
+		   	}
+		}
+		ai_will_do = {
+			factor = 1.5
+		}
+	}
+	focus = {
+		id = bandit_DRY_bandit_focus_5
+		icon = GFX_DRY_attack_1
+		prerequisite = { focus = bandit_DRY_bandit_focus_4 }
+		cancel_if_invalid = yes
+		available = {
+			num_of_military_factories > 3
+			PRO = { exists = yes }
+			NOT = {
+				has_war_with = PRO
+				has_war_with = HNZ
+			}
+		}
+		mutually_exclusive = { focus = bandit_DRY_bandit_focus_5D }
+		x = 2
+		y = 1
+		cost = 6.5
+		relative_position_id = bandit_DRY_bandit_focus_4
+		completion_reward = {
+			PRO = {
+				add_timed_idea = {
+					idea = DRY_rampant_banditry
+					days = 720
+				}
+			}
+			custom_effect_tooltip = generic_skip_one_line_tt
+			HNZ = {
+				add_opinion_modifier = {
+					target = DRY
+					modifier = DRY_rampant_influence
+				}
+			}
+		}
+		ai_will_do = {
+			factor = 1
+			modifier = {
+				factor = 3.5
+				PRO = { is_subject = no }
+			}
+		}
+		ai_will_do = {
+			factor = 1
+			modifier = {
+				factor = 3.5
+				HNZ = {
+					has_army_manpower = { size < 800 }
+				}
+			}
+			modifier = {
+				factor = 2.5
+				date < 2032.1.1
+			}
+			modifier = {
+				add = 1
+				HNZ = { is_ai = yes }
+			}
+		}
+	}
+	focus = {
+		id = bandit_DRY_bandit_focus_5D
+		icon = GFX_DRY_trade
+		prerequisite = { focus = bandit_DRY_bandit_focus_4 }
+		available = {
+			PRO = { exists = yes }
+			NOT = {
+				has_war_with = PRO
+				has_war_with = HNZ
+			}
+		}
+		mutually_exclusive = { focus = bandit_DRY_bandit_focus_5 }
+		x = 4
+		y = 1
+		cost = 6.5
+		relative_position_id = bandit_DRY_bandit_focus_4
+		completion_reward = {
+			PRO = {
+				add_opinion_modifier = {
+					target = DRY
+					modifier = DRY_shuttle_passage
+				}
+			}
+			diplomatic_relation = {
+			    country = PRO
+			    relation = non_aggression_pact
+			    active = yes
+			}
+			custom_effect_tooltip = generic_skip_one_line_tt
+			custom_effect_tooltip = bandit_DRY_bandit_focus_5D_tt
+			add_ideas = DRY_bandit_friendly_shuttle_idea
+		}
+		ai_will_do = {
+			factor = 1.5
+			modifier = {
+				factor = 3
+				PRO = { is_subject = yes }
+			}
+		}
+	}
+	focus = {
+		id = bandit_DRY_bandit_focus_5D2
+		icon = GFX_DRY_raiding
+		prerequisite = { focus = bandit_DRY_bandit_focus_5D }
+		cancel_if_invalid = yes
+		available = {
+			PRO = { 
+				exists = yes 
+				is_subject = no 
+				has_government = dictatorial
+			}
+		}
+		x = 0
+		y = 1
+		cost = 6.5
+		relative_position_id = bandit_DRY_bandit_focus_5D
+		completion_reward = {
+			PRO = { country_event = nf_DRY_bandit.2 }
+		}
+		ai_will_do = {
+			factor = 1.5
+			modifier = {
+				add = 5
+				PRO = { is_subject = no }
+			}
+		}
+	}
+	focus = {
+		id = bandit_DRY_bandit_focus_6
+		icon = GFX_DRY_kalash
+		prerequisite = { focus = bandit_DRY_bandit_focus_4 }
+		x = -1
+		y = 1
+		cost = 6.5
+		relative_position_id = bandit_DRY_bandit_focus_4
+		completion_reward = {
+			add_war_support = 0.05
+			add_equipment_to_stockpile = {
+		    	type = conventional_infantry_equipment_1
+		    	amount = 15
+				producer = RUS
+		   	}
+		}
+		ai_will_do = {
+			factor = 1.5
+		}
+	}
+	focus = {
+		id = bandit_DRY_bandit_focus_6A
+		icon = GFX_DRY_income
+		prerequisite = { focus = bandit_DRY_bandit_focus_6 focus = bandit_DRY_bandit_focus_5 }
+		cancel_if_invalid = yes
+		x = -2
+		y = 1
+		cost = 6.5
+		relative_position_id = bandit_DRY_bandit_focus_5
+		completion_reward = {
+			add_stability = 0.05
+			set_temp_variable = { bullet_to_gain = 200 }
+			add_bullet_with_tooltip_effect = yes
+		}
+		ai_will_do = {
+			factor = 1.5
+		}
+	}
+	focus = {
+		id = bandit_DRY_bandit_focus_7
+		icon = GFX_DRY_master_focus
+		prerequisite = { focus = bandit_DRY_bandit_focus_6 }
+		available = {
+			has_added_tension_amount > 3
+			has_army_manpower = {
+    			size > 99
+			}
+		}
+		cancel_if_invalid = yes
+		x = -1
+		y = 2
+		cost = 6.5
+		relative_position_id = bandit_DRY_bandit_focus_6
+		completion_reward = {
+			add_war_support = 0.1
+			add_country_leader_trait = DRY_bandit_cruel_warlord
+		}
+		ai_will_do = {
+			factor = 1.5
+		}
+	}
+	focus = {
+		id = bandit_DRY_bandit_focus_8
+		icon = GFX_DRY_turgenevskaya
+		prerequisite = { focus = bandit_DRY_bandit_focus_1 }
+		cancel_if_invalid = yes
+		x = 5
+		y = 1
+		cost = 8.6
+		relative_position_id = bandit_DRY_bandit_focus_1
+		available = {
+			OR = {
+				has_completed_focus = bandit_focus_3
+				has_completed_focus = bandit_focus_4
+			}
+			num_of_civilian_factories_available_for_projects > 2
+			is_subject = no
+
+			183 = { is_owned_by = RUI }
+			338 = { is_owned_by = RUI }
+		}
+
+		select_effect = {
+			add_ideas = YAS_recolonization_efforts
+		}
+
+		completion_reward = {
+			custom_effect_tooltip = SOV_focus_select_effect_tt
+			effect_tooltip = {
+				add_ideas = YAS_recolonization_efforts
+			}
+			custom_effect_tooltip = generic_skip_one_line_tt
+			183 = { 
+				transfer_state_to = ROOT
+			}
+			338 = { 
+				transfer_state_to = ROOT
+				set_demilitarized_zone = no
+			}
+			custom_effect_tooltip = generic_skip_one_line_tt
+			hidden_effect = {
+				remove_ideas = YAS_recolonization_efforts
+			}
+		}
+		ai_will_do = {
+			factor = 1.5
+		}
+	}
+	focus = {
+		id = bandit_DRY_bandit_focus_8A
+		icon = GFX_DRY_skull
+		prerequisite = { focus = bandit_DRY_bandit_focus_8 }
+		available = {
+			338 = { compliance > 20 }
+		}
+		x = 2
+		y = 1
+		cost = 6.5
+		relative_position_id = bandit_DRY_bandit_focus_8
+		completion_reward = {
+			338 = {
+				add_manpower = -50
+			}
+			capital_scope = {
+				add_manpower = 50
+				add_extra_state_shared_building_slots = 2
+			}
+		}
+		ai_will_do = {
+			factor = 1.5
+		}
+	}
+	focus = {
+		id = bandit_DRY_bandit_focus_9
+		icon = GFX_DRY_bandits
+		prerequisite = { focus = bandit_DRY_bandit_focus_8 }
+		x = 0
+		y = 3
+		cost = 6.5
+		relative_position_id = bandit_DRY_bandit_focus_8
+		completion_reward = {
+			capital_scope = {
+				add_extra_state_shared_building_slots = 3
+				add_building_construction = {
+					type = industrial_complex
+					level = 1
+				}
+				add_building_construction = {
+					type = arms_factory
+					level = 1
+				}
+			}
+		}
+		ai_will_do = {
+			factor = 1.5
+		}
+	}
+	focus = {
+		id = bandit_DRY_bandit_focus_11
+		icon = GFX_DRY_SSK
+		prerequisite = { focus = bandit_DRY_bandit_focus_9 }
+		available = {
+			OR = {
+				has_army_manpower = { size > 59 }
+				strength_ratio = {
+				    tag = SSK
+				    ratio > 2
+				}
+			}
+
+			SSK = { exists = yes is_subject = no }
+		}
+		x = -2
+		y = 1
+		cost = 6.5
+		relative_position_id = bandit_DRY_bandit_focus_9
+		completion_reward = {
+			annex_country = {
+				target = SSK
+				transfer_troops = yes
+			}
+			add_named_threat = {
+				threat = 5
+				name = DRY_occupation_of_SSK
+			}
+		}
+		ai_will_do = {
+			factor = 1.5
+		}
+	}
+	focus = {
+		id = bandit_DRY_bandit_focus_5A
+		icon = GFX_DRY_PRO
+		prerequisite = { focus = bandit_DRY_bandit_focus_9 }
+		available = {
+			OR = {
+				has_army_manpower = { size > 59 }
+				strength_ratio = {
+				    tag = PRO
+				    ratio > 2
+				}
+			}
+
+			PRO = { exists = yes is_subject = no }
+		}
+		x = 0
+		y = 2
+		cost = 6.5
+		relative_position_id = bandit_DRY_bandit_focus_5
+		completion_reward = {
+			annex_country = {
+				target = PRO
+				transfer_troops = yes
+			}
+			add_named_threat = {
+				threat = 5
+				name = DRY_occupation_of_PRO
+			}
+		}
+		ai_will_do = {
+			factor = 1.5
+		}
+	}
+	focus = {
+		id = bandit_DRY_bandit_focus_9A
+		icon = GFX_DRY_sukharevskaya
+		prerequisite = { focus = bandit_DRY_bandit_focus_9 focus = bandit_DRY_bandit_focus_8A }
+		x = 2
+		y = 1
+		cost = 6.5
+		relative_position_id = bandit_DRY_bandit_focus_9
+		completion_reward = {
 		}
 		ai_will_do = {
 			factor = 1.5

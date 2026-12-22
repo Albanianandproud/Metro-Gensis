@@ -1,0 +1,111 @@
+add_namespace = nf_DRY_bandit
+
+country_event = {
+    id = nf_DRY_bandit.1
+    title = nf_DRY_bandit.1.t
+    desc = nf_DRY_bandit.1.d
+    picture = "GFX_event (8)"
+	
+	is_triggered_only = yes
+
+    option = {
+        name = nf_DRY_bandit.1.a
+		
+		add_ideas = DRY_bandit_listen_to_boss
+        ai_chance = {
+            base = 2.5
+        }
+    }
+
+    option = {
+        name = nf_DRY_bandit.1.b
+
+		add_ideas = DRY_bandit_listen_to_crew 
+        ai_chance = {
+            base = 3.5
+        }
+    }
+}
+
+country_event = {
+    id = nf_DRY_bandit.2
+    title = nf_DRY_bandit.2.t
+    desc = nf_DRY_bandit.2.d
+    picture = "GFX_event (8)"
+	
+	is_triggered_only = yes
+
+    option = {
+        name = nf_DRY_bandit.2.a
+
+        DRY = {
+            add_to_faction = ROOT
+        }
+		
+        ai_chance = {
+            base = 2.5
+            modifier = {
+                add = 10
+                has_opinion = { target = DRY value > 5 }
+            }
+        }
+    }
+
+    option = {
+        name = nf_DRY_bandit.2.b
+
+        ai_chance = {
+            base = 2.5
+            modifier = {
+                add = 10
+                has_opinion = { target = DRY value < -5 }
+            }
+        }
+    }
+}
+
+country_event = {
+    id = nf_DRY_bandit.3
+    title = nf_DRY_bandit.3.t
+    desc = nf_DRY_bandit.3.d
+    picture = "GFX_event (8)"
+	
+	is_triggered_only = yes
+
+    option = {
+        name = nf_DRY_bandit.3.a
+
+       remove_opinion_modifier = {
+			target = DRY
+			modifier = RED_renegades
+		}
+		DRY = {
+			remove_opinion_modifier = {
+				target = RED
+				modifier = DRY_renegades
+			}
+		}
+
+        diplomatic_relation = {
+		    country = DRY
+		    relation = non_aggression_pact
+		    active = yes
+		}
+		
+        ai_chance = {
+            base = 2.5
+            modifier = {
+                add = 2
+                DRY = { is_ai = no }
+            }
+        }
+    }
+
+    option = {
+        name = nf_DRY_bandit.3.b
+
+        ai_chance = {
+            base = 2.5
+        }
+    }
+}
